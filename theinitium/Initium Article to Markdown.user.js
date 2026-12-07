@@ -40,6 +40,16 @@
       return JSON.stringify(String(value ?? ''));
     }
 
+    function yamlDate(value, fieldName) {
+      const date = new Date(value);
+      if (!value || Number.isNaN(date.getTime())) {
+        throw new Error('文章的 ' + fieldName + ' 不是有效日期：' + value);
+      }
+
+      // Keep ISO 8601 as an unquoted YAML timestamp so Astro receives a Date.
+      return date.toISOString();
+    }
+
     function localISOString() {
       const date = new Date();
       const offset = -date.getTimezoneOffset();
@@ -266,10 +276,12 @@
     const frontMatter = [
       '---',
       'title: ' + yamlString(title),
-      'published: ' + yamlString(localISOString()),
+      'published: ' + yamlDate(localISOString(), 'published'),
       'source_url: ' + yamlString(sourceURL),
       'author: ' + yamlString(author),
-      'source_published: ' + yamlString(sourcePublished),
+      ...(sourcePublished
+        ? ['source_published: ' + yamlDate(sourcePublished, 'source_published')]
+        : []),
       'description: ' + yamlString(description),
       'cover: ' + yamlString(cover),
       'cover_caption: ' + yamlString(coverCaption),
