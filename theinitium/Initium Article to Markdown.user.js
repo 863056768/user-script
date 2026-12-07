@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Initium Article to Markdown Extractor
 // @namespace    https://theinitium.com/
-// @version      2026-12-08
+// @version      2026-12-08T03:05:22
 // @description  提取端传媒文章并上传到 Instapaper inbox
 // @author       Hueizhi
 // @match        https://theinitium.com/*
